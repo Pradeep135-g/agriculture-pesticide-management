@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Pesticide Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'tint': '#E8F5E9',
+        'on-tint': '#1B5E20',
+        'background': '#FAFAF7',
+        'on-background': '#1A1C1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1A',
+        'surface-container': '#EFF2E9',
+        'on-surface-container': '#1A1C1A',
+        'surface-container-high': '#E0E4DB',
+        'on-surface-container-high': '#1A1C1A',
+        'on-surface-variant': '#444841',
+        'outline': '#5B6059',
+        'outline-variant': '#C4C8BF',
+        'status-ok': '#2E7D32',
+        'on-status-ok': '#FFFFFF',
+        'status-ok-container': '#E8F5E9',
+        'on-status-ok-container': '#1B5E20',
+        'status-warning': '#B26A00',
+        'on-status-warning': '#0E100E',
+        'status-warning-container': '#FFF3E0',
+        'on-status-warning-container': '#6E4000',
+        'status-blocked': '#C62828',
+        'on-status-blocked': '#FFFFFF',
+        'status-blocked-container': '#FFEBEE',
+        'on-status-blocked-container': '#8E0000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-xl mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar: Greeting & Farm Selector -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-10 h-10 rounded-md bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Good morning, Rajesh</h1>
+            <p class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Pesticide Manager · <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">AP-4821</span></p>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sync offline records" class="min-h-touch-target min-w-touch-target rounded bg-surface text-on-surface border border-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">cloud_done</span>
+        </button>
+      </div>
+
+      <div>
+        <label for="farm-selector" class="sr-only">Select farm</label>
+        <select id="farm-selector" aria-label="Select farm" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface border border-outline-variant font-label text-label-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          <option value="green-valley" selected>Green Valley Farm (5.4 ha · 3 fields)</option>
+          <option value="riverbend">Riverbend Orchard (3.1 ha · 2 fields)</option>
+          <option value="all">All farms (8.5 ha)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- Weather Card with Spray Suitability Hint -->
+      <section aria-labelledby="spray-window-heading">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 id="spray-window-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Today&#39;s Spray Window</h2>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Updated 06:15 AM · 08 Dec</p>
+            </div>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-ok-container text-on-status-ok-container border border-status-ok font-label text-label-md shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md">OK</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-sm bg-surface-container rounded p-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Wind</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">7 km/h</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rain</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">0% (6h)</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Temp</span>
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">24 °C</span>
+            </div>
+          </div>
+
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Low drift risk. Suitable to spray with a 2 m waterway buffer.
+          </p>
+        </article>
+      </section>
+
+      <!-- Quick Actions -->
+      <section aria-label="Quick actions" class="flex flex-col gap-gutter-sm">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-touch-target w-full px-gutter-md py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-status-ok focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:opacity-90">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_circle</span>
+          <span data-design-text-token="label-lg">Log application</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-touch-target px-gutter-md py-gutter-sm rounded bg-surface text-primary border border-outline-variant font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-md">New spray plan</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-touch-target px-gutter-md py-gutter-sm rounded bg-surface text-primary border border-outline-variant font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            <span data-design-text-token="label-md">Search product</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Field Cards with Reasons & Re-entry / Harvest Countdowns -->
+      <section aria-labelledby="field-status-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="field-status-heading" class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Fields</h2>
+          <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">3 plots · 5.4 ha</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Field 1: OK -->
+          <a href="#north-plot" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="min-h-touch-target bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">North Plot · 2.4 ha</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Paddy · Weather and intervals clear</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-ok-container text-on-status-ok-container border border-status-ok font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md">OK</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="label-sm">Re-entry: Clear</span>
+              <span data-design-text-token="label-sm">Harvest: 18 days</span>
+            </div>
+          </a>
+
+          <!-- Field 2: Warning -->
+          <a href="#east-ridge" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="min-h-touch-target bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">East Ridge · 1.2 ha</h3>
+                <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Tomato · Gusts 14 km/h near 15 km/h limit</p>
+              </div>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-warning-container text-on-status-warning-container border border-status-warning font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-md">Warning</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="label-sm">Re-entry: 12h left</span>
+              <span data-design-text-token="label-sm">Harvest: 9 days</span>
+            </div>
+          </a>
+
+          <!-- Field 3: Blocked -->
+          <a href="#south-orchard" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="min-h-touch-target bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">South Orchard · 1.8 ha</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mango · PHI active</p>
+              </div>
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-blocked-container text-on-status-blocked-container border border-status-blocked font-label text-label-md shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">block</span>
+                <span data-design-text-token="label-md">Blocked</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant font-label text-label-sm text-on-status-blocked-container tabular-nums">
+              <span data-design-text-token="label-sm">Re-entry: Clear</span>
+              <span data-design-text-token="label-sm">Harvest: 4 days left</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Alerts (including License Expiry Pro) -->
+      <section aria-labelledby="alerts-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="alerts-heading" class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Alerts</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">License expiry</h3>
+                <span class="px-gutter-sm py-gutter-xs rounded bg-tint text-on-tint border border-primary font-label text-label-sm" data-design-text-token="label-sm">Pro</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Applicator #AP-4821 expires in 14 days (22 Dec)</p>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-warning-container text-on-status-warning-container border border-status-warning font-label text-label-md shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-md">Warning</span>
+            </span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Low chemical stock</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Chlorantraniliprole below 500 mL</p>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-warning-container text-on-status-warning-container border border-status-warning font-label text-label-md shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-md">Warning</span>
+            </span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Recent Applications -->
+      <section aria-labelledby="recent-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="recent-heading" class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Recent applications</h2>
+          <a href="#records" class="min-h-touch-target inline-flex items-center px-gutter-xs font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">View all</a>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">South Orchard</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Imidacloprid 17.8% · 04 Dec · 200 mL/ha</p>
+            </div>
+            <span class="font-title text-title-md text-on-surface tabular-nums shrink-0" data-design-text-token="title-md">Rs 1,120</span>
+          </div>
+
+          <div class="border-t border-outline-variant"></div>
+
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">North Plot</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Azoxystrobin 23% · 29 Nov · 250 mL/ha</p>
+            </div>
+            <span class="font-title text-title-md text-on-surface tabular-nums shrink-0" data-design-text-token="title-md">Rs 1,680</span>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation (Home active) -->
+    <nav aria-label="Primary" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant">
+      <div class="max-w-xl mx-auto grid grid-cols-3">
+        <a href="#home" aria-current="page" class="min-h-touch-target py-gutter-sm px-gutter-sm bg-tint text-on-tint flex flex-col items-center justify-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+        </a>
+
+        <a href="#plan" class="min-h-touch-target py-gutter-sm px-gutter-sm bg-surface text-on-surface-variant flex flex-col items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_note</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Plan</span>
+        </a>
+
+        <a href="#records" class="min-h-touch-target py-gutter-sm px-gutter-sm bg-surface text-on-surface-variant flex flex-col items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Records</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

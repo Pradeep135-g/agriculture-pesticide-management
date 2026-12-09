@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Pesticide Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'tint': '#E8F5E9',
+        'on-tint': '#1B5E20',
+        'background': '#FAFAF7',
+        'on-background': '#1A1C1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1A',
+        'surface-container': '#EFF2E9',
+        'on-surface-container': '#1A1C1A',
+        'surface-container-high': '#E0E4DB',
+        'on-surface-container-high': '#1A1C1A',
+        'on-surface-variant': '#444841',
+        'outline': '#5B6059',
+        'outline-variant': '#C4C8BF',
+        'status-ok': '#2E7D32',
+        'on-status-ok': '#FFFFFF',
+        'status-ok-container': '#E8F5E9',
+        'on-status-ok-container': '#1B5E20',
+        'status-warning': '#B26A00',
+        'on-status-warning': '#0E100E',
+        'status-warning-container': '#FFF3E0',
+        'on-status-warning-container': '#6E4000',
+        'status-blocked': '#C62828',
+        'on-status-blocked': '#FFFFFF',
+        'status-blocked-container': '#FFEBEE',
+        'on-status-blocked-container': '#8E0000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-xl mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../landing/Landing.html" aria-label="Back to landing" class="min-h-touch-target min-w-touch-target rounded bg-surface text-on-surface border border-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Create account</h1>
+          <p class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Pesticide Manager</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Registration Form (No Bottom Navigation) -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <form id="register-form" class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+
+        <!-- Account Details Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Your details</h2>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full name</label>
+            <input id="reg-name" type="text" autocomplete="name" placeholder="Rajesh Kulkarni" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-contact" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email or phone</label>
+            <input id="reg-contact" type="text" autocomplete="username" placeholder="+91 98765 43210 or name@farm.in" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+            <div class="relative flex items-center">
+              <input id="reg-password" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" class="min-h-touch-target w-full pl-gutter-md pr-14 py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <button id="reg-toggle-password" type="button" aria-label="Show password" class="absolute right-1 min-h-touch-target min-w-touch-target rounded text-on-surface-variant inline-flex items-center justify-center hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="reg-eye-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role Selection Cards -->
+        <section aria-labelledby="role-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="role-heading" class="font-title text-title-md text-on-background" data-design-text-token="title-md">Your role</h2>
+          <div role="radiogroup" aria-labelledby="role-heading" class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" role="radio" aria-checked="true" data-role-card="farmer" class="role-card min-h-touch-target bg-tint text-on-tint border border-primary rounded-md p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">agriculture</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Farmer</span>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-role-card="applicator" class="role-card min-h-touch-target bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Applicator</span>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-role-card="advisor" class="role-card min-h-touch-target bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment_ind</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Advisor</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Farm & Location Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Farm &amp; region</h2>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-country" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Country</label>
+              <select id="reg-country" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="IN" selected>India</option>
+                <option value="LK">Sri Lanka</option>
+                <option value="NP">Nepal</option>
+                <option value="BD">Bangladesh</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-state" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">State</label>
+              <select id="reg-state" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="MH" selected>Maharashtra</option>
+                <option value="PB">Punjab</option>
+                <option value="KA">Karnataka</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="GJ">Gujarat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-farm" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Farm name</label>
+            <input id="reg-farm" type="text" placeholder="Green Valley Farm" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          </div>
+
+          <!-- Crop Chips -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Crops grown</span>
+            <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Crops grown">
+              <button type="button" aria-pressed="true" class="crop-chip min-h-touch-target px-gutter-md py-gutter-sm rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                <span data-design-text-token="label-md">Paddy</span>
+              </button>
+              <button type="button" aria-pressed="true" class="crop-chip min-h-touch-target px-gutter-md py-gutter-sm rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                <span data-design-text-token="label-md">Tomato</span>
+              </button>
+              <button type="button" aria-pressed="false" class="crop-chip min-h-touch-target px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Mango</span>
+              </button>
+              <button type="button" aria-pressed="false" class="crop-chip min-h-touch-target px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Wheat</span>
+              </button>
+              <button type="button" aria-pressed="false" class="crop-chip min-h-touch-target px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Cotton</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-language" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Preferred language</label>
+            <select id="reg-language" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <option value="en" selected>English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+              <option value="ta">தமிழ்</option>
+            </select>
+          </div>
+        </article>
+
+        <!-- Terms & Privacy Checkbox -->
+        <label for="reg-terms" class="min-h-touch-target flex items-center gap-gutter-md px-gutter-xs cursor-pointer">
+          <input id="reg-terms" type="checkbox" class="w-6 h-6 rounded border-outline-variant text-primary focus:ring-primary shrink-0">
+          <span class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            I agree to the <a href="#terms" class="text-primary font-semibold underline">Terms of Service</a> and <a href="#privacy" class="text-primary font-semibold underline">Privacy Policy</a>.
+          </span>
+        </label>
+
+        <!-- Create Account Primary Button -->
+        <!-- COMPONENT: button-primary -->
+        <button id="open-permissions-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-status-ok focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:opacity-90">
+          <span data-design-text-token="label-lg">Create account</span>
+        </button>
+
+      </form>
+    </main>
+
+    <!-- Bottom Sheet: Location & Notification Permissions -->
+    <div id="permissions-backdrop" role="dialog" aria-modal="true" aria-labelledby="permissions-title" class="hidden fixed inset-0 z-40 bg-on-background/50 flex items-end justify-center">
+      <div class="w-full max-w-xl bg-surface text-on-surface border-t border-outline-variant rounded-t-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="permissions-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Enable safety alerts
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Allow these permissions so Pesticide Manager can verify legal spray conditions.
+            </p>
+          </div>
+          <button id="close-permissions-btn" type="button" aria-label="Close permission dialog" class="min-h-touch-target min-w-touch-target rounded bg-surface text-on-surface border border-outline-variant inline-flex items-center justify-center shrink-0 hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Location Permission Reason -->
+          <div class="bg-surface-container rounded-md p-gutter-md flex items-start gap-gutter-md">
+            <div class="w-touch-target h-touch-target rounded bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-headline-md">location_on</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Location access</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Checks local wind speed, rain risk, and waterway buffer zones before you spray.
+              </p>
+            </div>
+          </div>
+
+          <!-- Notification Permission Reason -->
+          <div class="bg-surface-container rounded-md p-gutter-md flex items-start gap-gutter-md">
+            <div class="w-touch-target h-touch-target rounded bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-headline-md">notifications_active</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Notifications</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Alerts you when Pre-Harvest (PHI) or Re-Entry (REI) waiting periods end.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="allow-permissions-btn" type="button" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-status-ok focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Allow location &amp; notifications</span>
+          </button>
+          <button id="skip-permissions-btn" type="button" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Not now</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Password visibility toggle
+      var toggleBtn = document.getElementById('reg-toggle-password');
+      var pwInput = document.getElementById('reg-password');
+      var eyeIcon = document.getElementById('reg-eye-icon');
+      toggleBtn.addEventListener('click', function () {
+        var hidden = pwInput.type === 'password';
+        pwInput.type = hidden ? 'text' : 'password';
+        eyeIcon.textContent = hidden ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+      });
+
+      // Role cards radio behavior
+      var roleCards = document.querySelectorAll('.role-card');
+      roleCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          roleCards.forEach(function (c) {
+            c.setAttribute('aria-checked', 'false');
+            c.className = 'role-card min-h-touch-target bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          });
+          card.setAttribute('aria-checked', 'true');
+          card.className = 'role-card min-h-touch-target bg-tint text-on-tint border border-primary rounded-md p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        });
+      });
+
+      // Crop chips multi-select toggle
+      var cropChips = document.querySelectorAll('.crop-chip');
+      cropChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var pressed = chip.getAttribute('aria-pressed') === 'true';
+          var next = !pressed;
+          chip.setAttribute('aria-pressed', next ? 'true' : 'false');
+          var labelText = chip.querySelector('[data-design-text-token]').textContent;
+          if (next) {
+            chip.className = 'crop-chip min-h-touch-target px-gutter-md py-gutter-sm rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            chip.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span><span data-design-text-token="label-md">' + labelText + '</span>';
+          } else {
+            chip.className = 'crop-chip min-h-touch-target px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            chip.innerHTML = '<span data-design-text-token="label-md">' + labelText + '</span>';
+          }
+        });
+      });
+
+      // Permissions bottom sheet
+      var backdrop = document.getElementById('permissions-backdrop');
+      var openBtn = document.getElementById('open-permissions-btn');
+      var closeBtn = document.getElementById('close-permissions-btn');
+      var allowBtn = document.getElementById('allow-permissions-btn');
+      var skipBtn = document.getElementById('skip-permissions-btn');
+
+      function openSheet() {
+        backdrop.classList.remove('hidden');
+      }
+      function closeSheet() {
+        backdrop.classList.add('hidden');
+      }
+
+      openBtn.addEventListener('click', openSheet);
+      closeBtn.addEventListener('click', closeSheet);
+      allowBtn.addEventListener('click', closeSheet);
+      skipBtn.addEventListener('click', closeSheet);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeSheet();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Library — Pesticide Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'tint': '#E8F5E9',
+        'on-tint': '#1B5E20',
+        'background': '#FAFAF7',
+        'on-background': '#1A1C1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1A',
+        'surface-container': '#EFF2E9',
+        'on-surface-container': '#1A1C1A',
+        'surface-container-high': '#E0E4DB',
+        'on-surface-container-high': '#1A1C1A',
+        'on-surface-variant': '#444841',
+        'outline': '#5B6059',
+        'outline-variant': '#C4C8BF',
+        'status-ok': '#2E7D32',
+        'on-status-ok': '#FFFFFF',
+        'status-ok-container': '#E8F5E9',
+        'on-status-ok-container': '#1B5E20',
+        'status-warning': '#B26A00',
+        'on-status-warning': '#0E100E',
+        'status-warning-container': '#FFF3E0',
+        'on-status-warning-container': '#6E4000',
+        'status-blocked': '#C62828',
+        'on-status-blocked': '#FFFFFF',
+        'status-blocked-container': '#FFEBEE',
+        'on-status-blocked-container': '#8E0000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-xl mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-10 h-10 rounded-md bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">eco</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Plan</h1>
+          <p class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Green Valley Farm · <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">AP-4821</span></p>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sync offline records" class="min-h-touch-target min-w-touch-target rounded bg-surface text-on-surface border border-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">cloud_done</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Tabs: Library (selected) / Planner -->
+      <div role="tablist" aria-label="Plan sections" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-surface-container border border-outline-variant">
+        <button type="button" role="tab" aria-selected="true" class="min-h-touch-target rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-md">Library</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="min-h-touch-target rounded bg-surface text-on-surface-variant border border-transparent font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-md">Planner</span>
+        </button>
+      </div>
+
+      <!-- Search & Filter Chips -->
+      <section aria-label="Search and filters" class="flex flex-col gap-gutter-sm">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-headline-md text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <label for="product-search" class="sr-only">Search by product, ingredient, crop or pest</label>
+          <input id="product-search" type="search" placeholder="Product, ingredient, crop, or pest" class="min-h-touch-target w-full pl-11 pr-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Filter products">
+          <button type="button" aria-pressed="false" data-filter="crop" class="filter-chip min-h-touch-target px-gutter-md py-gutter-xs rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Crop</span>
+          </button>
+          <button type="button" aria-pressed="false" data-filter="pest" class="filter-chip min-h-touch-target px-gutter-md py-gutter-xs rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Pest</span>
+          </button>
+          <button type="button" aria-pressed="false" data-filter="restricted" class="filter-chip min-h-touch-target px-gutter-md py-gutter-xs rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Restricted use</span>
+          </button>
+          <button type="button" aria-pressed="false" data-filter="favourite" class="filter-chip min-h-touch-target px-gutter-md py-gutter-xs rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Favourites</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Product List -->
+      <section aria-labelledby="products-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="products-heading" class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Registered products</h2>
+          <span id="product-count" class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">4 products</span>
+        </div>
+
+        <div id="product-list" class="flex flex-col gap-gutter-md">
+
+          <!-- Product 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-restricted="false" data-favourite="true" data-search="coragen chlorantraniliprole paddy tomato stem borer fruit borer" class="product-card bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Coragen 18.5% SC</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chlorantraniliprole · Paddy, Tomato</p>
+              </div>
+              <button type="button" aria-label="Remove Coragen 18.5% SC from favourites" aria-pressed="true" class="fav-btn min-h-touch-target min-w-touch-target rounded text-primary inline-flex items-center justify-center shrink-0 hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              </button>
+            </div>
+
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Targets: Stem borer, Fruit borer</p>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="label-sm">PHI: 3 days · REI: 4h</span>
+              <span data-design-text-token="label-sm">150 mL/ha · Rs 1,840/L</span>
+            </div>
+          </article>
+
+          <!-- Product 2 (Restricted + Favourite) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-restricted="true" data-favourite="true" data-search="confidor imidacloprid mango cotton aphids hoppers" class="product-card bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Confidor 17.8% SL</h3>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-warning-container text-on-status-warning-container border border-status-warning font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm">Restricted</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Imidacloprid · Mango, Cotton</p>
+              </div>
+              <button type="button" aria-label="Remove Confidor 17.8% SL from favourites" aria-pressed="true" class="fav-btn min-h-touch-target min-w-touch-target rounded text-primary inline-flex items-center justify-center shrink-0 hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              </button>
+            </div>
+
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Targets: Aphids, Mango hoppers</p>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="label-sm">PHI: 15 days · REI: 12h</span>
+              <span data-design-text-token="label-sm">200 mL/ha · Rs 1,120/L</span>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-restricted="false" data-favourite="false" data-search="amistar top azoxystrobin difenoconazole paddy tomato blast early blight" class="product-card bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Amistar Top</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Azoxystrobin + Difenoconazole · Paddy, Tomato</p>
+              </div>
+              <button type="button" aria-label="Add Amistar Top to favourites" aria-pressed="false" class="fav-btn min-h-touch-target min-w-touch-target rounded text-on-surface-variant inline-flex items-center justify-center shrink-0 hover:bg-tint hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">star</span>
+              </button>
+            </div>
+
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Targets: Leaf blast, Early blight</p>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="label-sm">PHI: 7 days · REI: 12h</span>
+              <span data-design-text-token="label-sm">250 mL/ha · Rs 1,680/L</span>
+            </div>
+          </article>
+
+          <!-- Product 4 (Restricted) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" data-restricted="true" data-favourite="false" data-search="karate lambda cyhalothrin cotton tomato bollworm thrips" class="product-card bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Karate 5% EC</h3>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-warning-container text-on-status-warning-container border border-status-warning font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm">Restricted</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Lambda-cyhalothrin · Cotton, Tomato</p>
+              </div>
+              <button type="button" aria-label="Add Karate 5% EC to favourites" aria-pressed="false" class="fav-btn min-h-touch-target min-w-touch-target rounded text-on-surface-variant inline-flex items-center justify-center shrink-0 hover:bg-tint hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">star</span>
+              </button>
+            </div>
+
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Targets: Bollworm, Thrips</p>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="label-sm">PHI: 10 days · REI: 24h</span>
+              <span data-design-text-token="label-sm">300 mL/ha · Rs 890/L</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation (Plan active) -->
+    
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('product-search');
+      var filterChips = document.querySelectorAll('.filter-chip');
+      var cards = document.querySelectorAll('.product-card');
+      var countEl = document.getElementById('product-count');
+      var favBtns = document.querySelectorAll('.fav-btn');
+
+      var activeFilters = { restricted: false, favourite: false };
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var hay = card.getAttribute('data-search') || '';
+          var isRestricted = card.getAttribute('data-restricted') === 'true';
+          var isFav = card.getAttribute('data-favourite') === 'true';
+
+          var matchesQuery = !q || hay.indexOf(q) !== -1;
+          var matchesRestricted = !activeFilters.restricted || isRestricted;
+          var matchesFav = !activeFilters.favourite || isFav;
+
+          if (matchesQuery && matchesRestricted && matchesFav) {
+            card.classList.remove('hidden');
+            visible += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        countEl.textContent = visible + (visible === 1 ? ' product' : ' products');
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var key = chip.getAttribute('data-filter');
+          var pressed = chip.getAttribute('aria-pressed') === 'true';
+          var next = !pressed;
+          chip.setAttribute('aria-pressed', next ? 'true' : 'false');
+
+          if (next) {
+            chip.className = 'filter-chip min-h-touch-target px-gutter-md py-gutter-xs rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          } else {
+            chip.className = 'filter-chip min-h-touch-target px-gutter-md py-gutter-xs rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          }
+
+          if (key === 'restricted' || key === 'favourite') {
+            activeFilters[key] = next;
+            applyFilters();
+          }
+        });
+      });
+
+      favBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.product-card');
+          var isFav = card.getAttribute('data-favourite') === 'true';
+          var next = !isFav;
+          card.setAttribute('data-favourite', next ? 'true' : 'false');
+          btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (next) {
+            btn.classList.remove('text-on-surface-variant');
+            btn.classList.add('text-primary');
+            icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            btn.classList.remove('text-primary');
+            btn.classList.add('text-on-surface-variant');
+            icon.style.fontVariationSettings = "'FILL' 0";
+          }
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

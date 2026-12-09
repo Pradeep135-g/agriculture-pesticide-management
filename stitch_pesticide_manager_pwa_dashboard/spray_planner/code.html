@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spray Planner — Pesticide Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'tint': '#E8F5E9',
+        'on-tint': '#1B5E20',
+        'background': '#FAFAF7',
+        'on-background': '#1A1C1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1A',
+        'surface-container': '#EFF2E9',
+        'on-surface-container': '#1A1C1A',
+        'surface-container-high': '#E0E4DB',
+        'on-surface-container-high': '#1A1C1A',
+        'on-surface-variant': '#444841',
+        'outline': '#5B6059',
+        'outline-variant': '#C4C8BF',
+        'status-ok': '#2E7D32',
+        'on-status-ok': '#FFFFFF',
+        'status-ok-container': '#E8F5E9',
+        'on-status-ok-container': '#1B5E20',
+        'status-warning': '#B26A00',
+        'on-status-warning': '#0E100E',
+        'status-warning-container': '#FFF3E0',
+        'on-status-warning-container': '#6E4000',
+        'status-blocked': '#C62828',
+        'on-status-blocked': '#FFFFFF',
+        'status-blocked-container': '#FFEBEE',
+        'on-status-blocked-container': '#8E0000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-xl mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-10 h-10 rounded-md bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">eco</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Plan</h1>
+          <p class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Green Valley Farm · <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">AP-4821</span></p>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sync offline records" class="min-h-touch-target min-w-touch-target rounded bg-surface text-on-surface border border-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">cloud_done</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Tabs: Library / Planner (selected) -->
+      <div role="tablist" aria-label="Plan sections" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-surface-container border border-outline-variant">
+        <a href="ProductLibrary.html" role="tab" aria-selected="false" class="min-h-touch-target rounded bg-surface text-on-surface-variant border border-transparent font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-md">Library</span>
+        </a>
+        <button type="button" role="tab" aria-selected="true" class="min-h-touch-target rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-md">Planner</span>
+        </button>
+      </div>
+
+      <!-- Metric / Imperial Switch -->
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Units</span>
+        <div role="radiogroup" aria-label="Measurement units" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-surface-container border border-outline-variant">
+          <button id="unit-metric" type="button" role="radio" aria-checked="true" class="min-h-touch-target px-gutter-md rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Metric</span>
+          </button>
+          <button id="unit-imperial" type="button" role="radio" aria-checked="false" class="min-h-touch-target px-gutter-md rounded bg-surface text-on-surface-variant border border-transparent font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-md">Imperial</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+
+        <!-- Field, Crop, Pest & Product Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Target &amp; product</h2>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="plan-field" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Field</label>
+            <select id="plan-field" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <option value="north" selected="">North Plot (2.4 ha)</option>
+              <option value="east">East Ridge (1.2 ha)</option>
+              <option value="south">South Orchard (1.8 ha)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-crop" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Crop</label>
+              <select id="plan-crop" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="paddy" selected="">Paddy</option>
+                <option value="tomato">Tomato</option>
+                <option value="mango">Mango</option>
+                <option value="cotton">Cotton</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-pest" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Pest</label>
+              <select id="plan-pest" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="stem-borer" selected="">Stem borer</option>
+                <option value="fruit-borer">Fruit borer</option>
+                <option value="aphids">Aphids</option>
+                <option value="leaf-blast">Leaf blast</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="plan-product" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Product</label>
+            <select id="plan-product" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <option value="coragen" selected="">Coragen 18.5% SC (Chlorantraniliprole)</option>
+              <option value="confidor">Confidor 17.8% SL (Imidacloprid)</option>
+              <option value="amistar">Amistar Top (Azoxystrobin)</option>
+              <option value="karate">Karate 5% EC (Lambda-cyhalothrin)</option>
+            </select>
+          </div>
+
+          <button type="button" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-primary border border-outline-variant font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add tank mix product</span>
+          </button>
+        </article>
+
+        <!-- Area, Tank Size, Rates & Allowed Range Warning -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dosage &amp; tank</h2>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-area" id="label-area" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Area (ha)</label>
+              <input id="plan-area" type="number" step="0.1" value="2.4" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-tank" id="label-tank" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tank size (L)</label>
+              <input id="plan-tank" type="number" step="10" value="200" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-rate" id="label-rate" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Product rate (mL/ha)</label>
+              <input id="plan-rate" type="number" step="5" value="165" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-water" id="label-water" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Water vol (L/ha)</label>
+              <input id="plan-water" type="number" step="10" value="200" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+          </div>
+
+          <!-- Allowed Rate Range & Warning -->
+          <div class="flex flex-col gap-gutter-sm">
+            <p id="allowed-range-text" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+              Allowed label range: 125–150 mL/ha
+            </p>
+
+            <div id="rate-warning-box" role="status" class="bg-status-warning-container text-on-status-warning-container border border-status-warning rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">warning</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Warning: Rate above label limit</span>
+                <p id="rate-warning-detail" class="font-body text-body-md tabular-nums" data-design-text-token="body-md">
+                  165 mL/ha exceeds the 150 mL/ha legal maximum for Paddy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spray Date & Harvest Date Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Schedule</h2>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-spray-date" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Spray date</label>
+              <input id="plan-spray-date" type="date" value="2026-12-08" class="min-h-touch-target w-full px-gutter-sm py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-harvest-date" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Harvest date</label>
+              <input id="plan-harvest-date" type="date" value="2026-12-26" class="min-h-touch-target w-full px-gutter-sm py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+          </div>
+        </article>
+
+        <!-- Primary Action Button -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-status-ok focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:opacity-90">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calculate</span>
+          <span data-design-text-token="label-lg">Calculate and check</span>
+        </button>
+
+      </form>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation (Plan active) -->
+    
+
+  </div>
+
+  <script>
+    (function () {
+      var unitMetric = document.getElementById('unit-metric');
+      var unitImperial = document.getElementById('unit-imperial');
+      var labelArea = document.getElementById('label-area');
+      var labelTank = document.getElementById('label-tank');
+      var labelRate = document.getElementById('label-rate');
+      var labelWater = document.getElementById('label-water');
+      var rangeText = document.getElementById('allowed-range-text');
+      var rateInput = document.getElementById('plan-rate');
+      var warningBox = document.getElementById('rate-warning-box');
+      var warningDetail = document.getElementById('rate-warning-detail');
+      var isMetric = true;
+
+      function setUnits(metric) {
+        isMetric = metric;
+        unitMetric.setAttribute('aria-checked', metric ? 'true' : 'false');
+        unitImperial.setAttribute('aria-checked', metric ? 'false' : 'true');
+
+        if (metric) {
+          unitMetric.className = 'min-h-touch-target px-gutter-md rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          unitImperial.className = 'min-h-touch-target px-gutter-md rounded bg-surface text-on-surface-variant border border-transparent font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          labelArea.textContent = 'Area (ha)';
+          labelTank.textContent = 'Tank size (L)';
+          labelRate.textContent = 'Product rate (mL/ha)';
+          labelWater.textContent = 'Water vol (L/ha)';
+          rangeText.textContent = 'Allowed label range: 125–150 mL/ha';
+        } else {
+          unitImperial.className = 'min-h-touch-target px-gutter-md rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          unitMetric.className = 'min-h-touch-target px-gutter-md rounded bg-surface text-on-surface-variant border border-transparent font-label text-label-md inline-flex items-center justify-center transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          labelArea.textContent = 'Area (ac)';
+          labelTank.textContent = 'Tank size (gal)';
+          labelRate.textContent = 'Product rate (fl oz/ac)';
+          labelWater.textContent = 'Water vol (gal/ac)';
+          rangeText.textContent = 'Allowed label range: 1.7–2.1 fl oz/ac';
+        }
+        checkRate();
+      }
+
+      function checkRate() {
+        var val = parseFloat(rateInput.value);
+        if (isMetric) {
+          if (val > 150 || val < 125) {
+            warningBox.classList.remove('hidden');
+            warningDetail.textContent = val + ' mL/ha is outside the 125–150 mL/ha legal range for Paddy.';
+          } else {
+            warningBox.classList.add('hidden');
+          }
+        }
+      }
+
+      unitMetric.addEventListener('click', function () { setUnits(true); });
+      unitImperial.addEventListener('click', function () { setUnits(false); });
+      rateInput.addEventListener('input', checkRate);
+    })();
+  </script>
+
+
+</body></html>

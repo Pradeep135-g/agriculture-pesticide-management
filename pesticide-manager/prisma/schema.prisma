@@ -1,0 +1,418 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FARMER
+  APPLICATOR
+  ADVISOR
+}
+
+enum UnitSystem {
+  METRIC
+  IMPERIAL
+}
+
+enum AreaUnit {
+  HECTARE
+  ACRE
+}
+
+enum SafetyStatus {
+  OK
+  WARNING
+  BLOCKED
+}
+
+enum PlanStatus {
+  DRAFT
+  SAVED
+  CONVERTED
+  CANCELLED
+}
+
+enum AlertType {
+  LICENSE_EXPIRY
+  LOW_STOCK
+  PHI_ACTIVE
+  REI_ACTIVE
+  WEATHER_WARNING
+}
+
+enum ReportFormat {
+  PDF
+  CSV
+}
+
+enum SubscriptionTier {
+  FREE
+  PRO
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  TRIALING
+  PAST_DUE
+  CANCELLED
+}
+
+model User {
+  id                  String     @id @default(cuid())
+  name                String?
+  email               String?    @unique
+  emailVerified       DateTime?  @map("email_verified")
+  phone               String?    @unique
+  passwordHash        String?    @map("password_hash")
+  image               String?
+  role                UserRole   @default(FARMER)
+  licenseNumber       String?    @map("license_number")
+  licenseExpiresAt    DateTime?  @map("license_expires_at")
+  country             String     @default("IN")
+  state               String?
+  preferredLanguage   String     @default("en") @map("preferred_language")
+  preferredUnits      UnitSystem @default(METRIC) @map("preferred_units")
+  cropsGrown          String[]   @default([]) @map("crops_grown")
+  locationConsent     Boolean    @default(false) @map("location_consent")
+  notificationConsent Boolean    @default(false) @map("notification_consent")
+  createdAt           DateTime   @default(now()) @map("created_at")
+  updatedAt           DateTime   @updatedAt @map("updated_at")
+
+  accounts          Account[]
+  sessions          Session[]
+  farms             Farm[]
+  plans             Plan[]
+  applications      Application[]
+  auditLogs         AuditLog[]
+  alerts            Alert[]
+  reports           Report[]
+  subscription      Subscription?
+  productFavourites ProductFavourite[]
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Farm {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  name        String
+  country     String   @default("IN")
+  state       String?
+  totalAreaHa Decimal  @default(0) @map("total_area_ha") @db.Decimal(10, 2)
+  latitude    Decimal? @db.Decimal(9, 6)
+  longitude   Decimal? @db.Decimal(9, 6)
+  crops       String[] @default([])
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fields       Field[]
+  plans        Plan[]
+  applications Application[]
+  alerts       Alert[]
+  favourites   ProductFavourite[]
+  reports      Report[]
+
+  @@index([userId])
+  @@map("farms")
+}
+
+model Field {
+  id              String       @id @default(cuid())
+  farmId          String       @map("farm_id")
+  name            String
+  crop            String
+  areaValue       Decimal      @map("area_value") @db.Decimal(10, 2)
+  areaUnit        AreaUnit     @default(HECTARE) @map("area_unit")
+  areaHa          Decimal      @map("area_ha") @db.Decimal(10, 2)
+  boundaryGeoJson Json?        @map("boundary_geo_json")
+  waterwayBufferM Decimal      @default(2) @map("waterway_buffer_m") @db.Decimal(6, 2)
+  status          SafetyStatus @default(OK)
+  statusReason    String?      @map("status_reason")
+  reiClearAt      DateTime?    @map("rei_clear_at")
+  phiClearAt      DateTime?    @map("phi_clear_at")
+  nextHarvestDate DateTime?    @map("next_harvest_date")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  farm         Farm          @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  plans        Plan[]
+  applications Application[]
+  alerts       Alert[]
+
+  @@index([farmId])
+  @@map("fields")
+}
+
+model Product {
+  id                  String   @id @default(cuid())
+  name                String
+  activeIngredient    String   @map("active_ingredient")
+  modeOfAction        String?  @map("mode_of_action")
+  officialLabelUrl    String?  @map("official_label_url")
+  protectiveEquipment String[] @default([]) @map("protective_equipment")
+  registrationNumber  String?  @unique @map("registration_number")
+  formulation         String?
+  isRestricted        Boolean  @default(false) @map("is_restricted")
+  costPerLiterInr     Decimal? @map("cost_per_liter_inr") @db.Decimal(10, 2)
+  stockRemainingMl    Decimal? @map("stock_remaining_ml") @db.Decimal(10, 2)
+  isFavouriteDefault  Boolean  @default(false) @map("is_favourite_default")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  labels            Label[]
+  plans             Plan[]
+  applications      Application[]
+  alerts            Alert[]
+  productFavourites ProductFavourite[]
+
+  @@map("products")
+}
+
+model Label {
+  id                       String   @id @default(cuid())
+  productId                String   @map("product_id")
+  crop                     String
+  targetPests              String[] @default([]) @map("target_pests")
+  country                  String   @default("IN")
+  state                    String?
+  minRateMlPerHa           Decimal  @map("min_rate_ml_per_ha") @db.Decimal(10, 2)
+  maxRateMlPerHa           Decimal  @map("max_rate_ml_per_ha") @db.Decimal(10, 2)
+  recommendedRateMlPerHa   Decimal  @map("recommended_rate_ml_per_ha") @db.Decimal(10, 2)
+  waterVolumeLPerHa        Decimal  @default(200) @map("water_volume_l_per_ha") @db.Decimal(10, 2)
+  phiDays                  Int      @map("phi_days")
+  reiHours                 Int      @map("rei_hours")
+  maxApplicationsPerSeason Int      @map("max_applications_per_season")
+  waterwayBufferM          Decimal  @default(2) @map("waterway_buffer_m") @db.Decimal(6, 2)
+  maxWindKmh               Decimal  @default(15) @map("max_wind_kmh") @db.Decimal(5, 2)
+  incompatibleIngredients  String[] @default([]) @map("incompatible_ingredients")
+  notes                    String?
+  createdAt                DateTime @default(now()) @map("created_at")
+  updatedAt                DateTime @updatedAt @map("updated_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  plans   Plan[]
+
+  @@index([productId, crop])
+  @@map("labels")
+}
+
+model ProductFavourite {
+  userId    String   @map("user_id")
+  productId String   @map("product_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  farm    Farm?   @relation(fields: [farmId], references: [id])
+  farmId  String?
+
+  @@id([userId, productId])
+  @@map("product_favourites")
+}
+
+model Plan {
+  id               String       @id @default(cuid())
+  userId           String       @map("user_id")
+  farmId           String       @map("farm_id")
+  fieldId          String       @map("field_id")
+  productId        String       @map("product_id")
+  labelId          String?      @map("label_id")
+  crop             String
+  targetPest       String       @map("target_pest")
+  unitSystem       UnitSystem   @default(METRIC) @map("unit_system")
+  areaHa           Decimal      @map("area_ha") @db.Decimal(10, 2)
+  tankSizeL        Decimal      @map("tank_size_l") @db.Decimal(10, 2)
+  rateMlPerHa      Decimal      @map("rate_ml_per_ha") @db.Decimal(10, 2)
+  waterVolLPerHa   Decimal      @map("water_vol_l_per_ha") @db.Decimal(10, 2)
+  tankMixProducts  Json?        @map("tank_mix_products")
+  productPerTankMl Decimal      @map("product_per_tank_ml") @db.Decimal(10, 2)
+  numberOfTanks    Decimal      @map("number_of_tanks") @db.Decimal(10, 2)
+  totalMixL        Decimal      @map("total_mix_l") @db.Decimal(10, 2)
+  totalProductMl   Decimal      @map("total_product_ml") @db.Decimal(10, 2)
+  estimatedCostInr Decimal?     @map("estimated_cost_inr") @db.Decimal(10, 2)
+  sprayDate        DateTime     @map("spray_date")
+  harvestDate      DateTime?    @map("harvest_date")
+  complianceStatus SafetyStatus @default(OK) @map("compliance_status")
+  complianceChecks Json?        @map("compliance_checks")
+  status           PlanStatus   @default(SAVED)
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  farm         Farm          @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  field        Field         @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  product      Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+  label        Label?        @relation(fields: [labelId], references: [id], onDelete: SetNull)
+  applications Application[]
+
+  @@index([userId, farmId])
+  @@index([fieldId])
+  @@map("plans")
+}
+
+model Application {
+  id                 String    @id @default(cuid())
+  recordCode         String    @unique @map("record_code")
+  userId             String    @map("user_id")
+  farmId             String    @map("farm_id")
+  fieldId            String    @map("field_id")
+  productId          String    @map("product_id")
+  planId             String?   @map("plan_id")
+  crop               String
+  rateMlPerHa        Decimal   @map("rate_ml_per_ha") @db.Decimal(10, 2)
+  areaHa             Decimal   @map("area_ha") @db.Decimal(10, 2)
+  totalProductMl     Decimal   @map("total_product_ml") @db.Decimal(10, 2)
+  costInr            Decimal?  @map("cost_inr") @db.Decimal(10, 2)
+  appliedAt          DateTime  @map("applied_at")
+  operatorName       String    @map("operator_name")
+  operatorLicense    String?   @map("operator_license")
+  windSpeedKmh       Decimal?  @map("wind_speed_kmh") @db.Decimal(5, 2)
+  temperatureC       Decimal?  @map("temperature_c") @db.Decimal(5, 2)
+  rainProbabilityPct Int?      @map("rain_probability_pct")
+  weatherSummary     String?   @map("weather_summary")
+  notes              String?
+  photoUrls          String[]  @default([]) @map("photo_urls")
+  isLocked           Boolean   @default(false) @map("is_locked")
+  lockAt             DateTime  @map("lock_at")
+  lockedAt           DateTime? @map("locked_at")
+  offlineSyncId      String?   @unique @map("offline_sync_id")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  farm      Farm       @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  field     Field      @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  product   Product    @relation(fields: [productId], references: [id], onDelete: Restrict)
+  plan      Plan?      @relation(fields: [planId], references: [id], onDelete: SetNull)
+  auditLogs AuditLog[]
+
+  @@index([userId, farmId])
+  @@index([fieldId])
+  @@map("applications")
+}
+
+model AuditLog {
+  id            String   @id @default(cuid())
+  applicationId String?  @map("application_id")
+  userId        String?  @map("user_id")
+  actorLabel    String   @map("actor_label")
+  action        String
+  details       String?
+  metadata      Json?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([applicationId])
+  @@index([userId])
+  @@map("audit_logs")
+}
+
+model Alert {
+  id           String       @id @default(cuid())
+  userId       String       @map("user_id")
+  farmId       String?      @map("farm_id")
+  fieldId      String?      @map("field_id")
+  productId    String?      @map("product_id")
+  type         AlertType
+  severity     SafetyStatus @default(WARNING)
+  title        String
+  message      String
+  isProFeature Boolean      @default(false) @map("is_pro_feature")
+  isRead       Boolean      @default(false) @map("is_read")
+  dueAt        DateTime?    @map("due_at")
+  resolvedAt   DateTime?    @map("resolved_at")
+  createdAt    DateTime     @default(now()) @map("created_at")
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  farm    Farm?    @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  field   Field?   @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isRead])
+  @@map("alerts")
+}
+
+model Report {
+  id                String       @id @default(cuid())
+  userId            String       @map("user_id")
+  farmId            String?      @map("farm_id")
+  title             String
+  format            ReportFormat @default(PDF)
+  periodStart       DateTime     @map("period_start")
+  periodEnd         DateTime     @map("period_end")
+  totalApplications Int          @default(0) @map("total_applications")
+  totalSpendInr     Decimal      @default(0) @map("total_spend_inr") @db.Decimal(12, 2)
+  fileUrl           String?      @map("file_url")
+  createdAt         DateTime     @default(now()) @map("created_at")
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  farm Farm? @relation(fields: [farmId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@map("reports")
+}
+
+model Subscription {
+  id                     String             @id @default(cuid())
+  userId                 String             @unique @map("user_id")
+  planTier               SubscriptionTier   @default(FREE) @map("plan_tier")
+  status                 SubscriptionStatus @default(ACTIVE)
+  provider               String?
+  externalCustomerId     String?            @map("external_customer_id")
+  externalSubscriptionId String?            @map("external_subscription_id")
+  currentPeriodStart     DateTime?          @map("current_period_start")
+  currentPeriodEnd       DateTime?          @map("current_period_end")
+  createdAt              DateTime           @default(now()) @map("created_at")
+  updatedAt              DateTime           @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}

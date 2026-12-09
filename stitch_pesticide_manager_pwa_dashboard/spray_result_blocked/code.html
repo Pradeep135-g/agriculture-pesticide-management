@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spray Result (Blocked) — Pesticide Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'tint': '#E8F5E9',
+        'on-tint': '#1B5E20',
+        'background': '#FAFAF7',
+        'on-background': '#1A1C1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1A',
+        'surface-container': '#EFF2E9',
+        'on-surface-container': '#1A1C1A',
+        'surface-container-high': '#E0E4DB',
+        'on-surface-container-high': '#1A1C1A',
+        'on-surface-variant': '#444841',
+        'outline': '#5B6059',
+        'outline-variant': '#C4C8BF',
+        'status-ok': '#2E7D32',
+        'on-status-ok': '#FFFFFF',
+        'status-ok-container': '#E8F5E9',
+        'on-status-ok-container': '#1B5E20',
+        'status-warning': '#B26A00',
+        'on-status-warning': '#0E100E',
+        'status-warning-container': '#FFF3E0',
+        'on-status-warning-container': '#6E4000',
+        'status-blocked': '#C62828',
+        'on-status-blocked': '#FFFFFF',
+        'status-blocked-container': '#FFEBEE',
+        'on-status-blocked-container': '#8E0000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-xl mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="Planner.html" aria-label="Back to planner" class="min-h-touch-target min-w-touch-target rounded bg-surface text-on-surface border border-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Spray result</h1>
+          <p class="font-body text-body-md text-on-surface-variant truncate tabular-nums" data-design-text-token="body-md">South Orchard · 1.8 ha · Confidor 17.8% SL</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Red Blocked Banner -->
+      <div role="alert" class="bg-status-blocked text-on-status-blocked rounded-md p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">block</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Blocked · Cannot apply</span>
+          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+            Harvest is too close for the 15-day PHI and season limit is reached.
+          </p>
+        </div>
+      </div>
+
+      <!-- Large Dosage Metric Cards -->
+      <section aria-label="Calculated quantities" class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Product per tank</span>
+            <span class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">200 mL</span>
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">per 200 L tank</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Number of tanks</span>
+            <span class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">1.8</span>
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">360 L total mix</span>
+          </article>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total product</span>
+            <span class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">360 mL</span>
+          </div>
+          <div class="text-right flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Est. product cost</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rs 403</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Compliance List -->
+      <section aria-labelledby="compliance-heading-blocked" class="flex flex-col gap-gutter-sm">
+        <h2 id="compliance-heading-blocked" class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Compliance checks</h2>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Waiting period</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">4 days left (15d PHI min)</p>
+            </div>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-blocked-container text-on-status-blocked-container border border-status-blocked font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">block</span>
+              <span data-design-text-token="label-sm">Blocked</span>
+            </span>
+          </div>
+
+          <div class="border-t border-outline-variant"></div>
+
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Season applications</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">3 of 3 max applications reached</p>
+            </div>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-blocked-container text-on-status-blocked-container border border-status-blocked font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">block</span>
+              <span data-design-text-token="label-sm">Blocked</span>
+            </span>
+          </div>
+
+          <div class="border-t border-outline-variant"></div>
+
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Buffer zone</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">5 m waterway buffer verified</p>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-ok-container text-on-status-ok-container border border-status-ok font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">OK</span>
+            </span>
+          </div>
+
+          <div class="border-t border-outline-variant"></div>
+
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Weather</h3>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Gusts 17 km/h (15 km/h max)</p>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-warning-container text-on-status-warning-container border border-status-warning font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-sm">Warning</span>
+            </span>
+          </div>
+
+          <div class="border-t border-outline-variant"></div>
+
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tank mix</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Single product · No conflicts</p>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-status-ok-container text-on-status-ok-container border border-status-ok font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">OK</span>
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Actions (Convert disabled) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled="" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-surface-container-high text-outline font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm cursor-not-allowed">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">block</span>
+          <span data-design-text-token="label-lg">Convert to record</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-surface text-primary border border-outline-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Save as plan</span>
+        </button>
+      </section>
+
+      <!-- Label Disclaimer -->
+      <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Always read and follow the registered product label. Local agricultural regulations take precedence over app calculations.
+      </p>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation (Plan active) -->
+    
+
+  </div>
+
+
+</body></html>

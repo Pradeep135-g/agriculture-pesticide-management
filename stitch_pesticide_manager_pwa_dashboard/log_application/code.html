@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Application — Pesticide Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'tint': '#E8F5E9',
+        'on-tint': '#1B5E20',
+        'background': '#FAFAF7',
+        'on-background': '#1A1C1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1A',
+        'surface-container': '#EFF2E9',
+        'on-surface-container': '#1A1C1A',
+        'surface-container-high': '#E0E4DB',
+        'on-surface-container-high': '#1A1C1A',
+        'on-surface-variant': '#444841',
+        'outline': '#5B6059',
+        'outline-variant': '#C4C8BF',
+        'status-ok': '#2E7D32',
+        'on-status-ok': '#FFFFFF',
+        'status-ok-container': '#E8F5E9',
+        'on-status-ok-container': '#1B5E20',
+        'status-warning': '#B26A00',
+        'on-status-warning': '#0E100E',
+        'status-warning-container': '#FFF3E0',
+        'on-status-warning-container': '#6E4000',
+        'status-blocked': '#C62828',
+        'on-status-blocked': '#FFFFFF',
+        'status-blocked-container': '#FFEBEE',
+        'on-status-blocked-container': '#8E0000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-xl mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../home/HomeDashboard.html" aria-label="Back to home" class="min-h-touch-target min-w-touch-target rounded bg-surface text-on-surface border border-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Log application</h1>
+          <p class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Green Valley Farm · Legal record</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- 24-Hour Lock Notice -->
+      <div role="note" class="bg-tint text-on-tint border border-primary rounded-md p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">schedule</span>
+        <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+          Entries lock automatically after 24 hours to preserve legal audit integrity.
+        </p>
+      </div>
+
+      <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+
+        <!-- Field, Crop & Product -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Application details</h2>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="log-field" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Field</label>
+              <select id="log-field" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="north" selected>North Plot</option>
+                <option value="east">East Ridge</option>
+                <option value="south">South Orchard</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="log-crop" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Crop</label>
+              <select id="log-crop" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="paddy" selected>Paddy</option>
+                <option value="tomato">Tomato</option>
+                <option value="mango">Mango</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="log-product" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Product</label>
+            <select id="log-product" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <option value="coragen" selected>Coragen 18.5% SC (Chlorantraniliprole)</option>
+              <option value="confidor">Confidor 17.8% SL (Imidacloprid)</option>
+              <option value="amistar">Amistar Top (Azoxystrobin)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="log-rate" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Rate (mL/ha)</label>
+              <input id="log-rate" type="number" value="150" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="log-area" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Area (ha)</label>
+              <input id="log-area" type="number" step="0.1" value="2.4" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+          </div>
+        </article>
+
+        <!-- Date/Time, Operator & Weather -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Conditions &amp; operator</h2>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="log-date" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Date</label>
+              <input id="log-date" type="date" value="2026-12-08" class="min-h-touch-target w-full px-gutter-sm py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="log-time" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Time</label>
+              <input id="log-time" type="time" value="07:15" class="min-h-touch-target w-full px-gutter-sm py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="log-operator" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Operator</label>
+            <input id="log-operator" type="text" value="Rajesh Kulkarni · Lic #AP-4821" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="log-weather" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Weather at spray</label>
+            <input id="log-weather" type="text" value="Wind 7 km/h NE · 24 °C · 0% rain" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          </div>
+        </article>
+
+        <!-- Notes & Photos -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Notes &amp; photos</h2>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="log-notes" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Notes</label>
+            <textarea id="log-notes" rows="2" placeholder="Nozzle type, buffer zone check, PPE worn..." class="w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">Flat-fan nozzle used. 2 m waterway buffer verified.</textarea>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Photos (label, field, or receipt)</span>
+            <button type="button" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface-container text-primary border border-outline-variant font-label text-label-md inline-flex items-center justify-center gap-gutter-sm hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+              <span data-design-text-token="label-md">Add photo</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Save Button -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-status-ok focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg">Save application record</span>
+        </button>
+
+      </form>
+    </main>
+
+    <!-- Persistent Bottom Navigation (Records active) -->
+    <nav aria-label="Primary" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant">
+      <div class="max-w-xl mx-auto grid grid-cols-3">
+        <a href="../home/HomeDashboard.html" class="min-h-touch-target py-gutter-sm px-gutter-sm bg-surface text-on-surface-variant flex flex-col items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Home</span>
+        </a>
+
+        <a href="../plan/ProductLibrary.html" class="min-h-touch-target py-gutter-sm px-gutter-sm bg-surface text-on-surface-variant flex flex-col items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_note</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Plan</span>
+        </a>
+
+        <a href="#records" aria-current="page" class="min-h-touch-target py-gutter-sm px-gutter-sm bg-tint text-on-tint flex flex-col items-center justify-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Records</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

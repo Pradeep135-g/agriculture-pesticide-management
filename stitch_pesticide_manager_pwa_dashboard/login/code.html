@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — Pesticide Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'tint': '#E8F5E9',
+        'on-tint': '#1B5E20',
+        'background': '#FAFAF7',
+        'on-background': '#1A1C1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1A',
+        'surface-container': '#EFF2E9',
+        'on-surface-container': '#1A1C1A',
+        'surface-container-high': '#E0E4DB',
+        'on-surface-container-high': '#1A1C1A',
+        'on-surface-variant': '#444841',
+        'outline': '#5B6059',
+        'outline-variant': '#C4C8BF',
+        'status-ok': '#2E7D32',
+        'on-status-ok': '#FFFFFF',
+        'status-ok-container': '#E8F5E9',
+        'on-status-ok-container': '#1B5E20',
+        'status-warning': '#B26A00',
+        'on-status-warning': '#0E100E',
+        'status-warning-container': '#FFF3E0',
+        'on-status-warning-container': '#6E4000',
+        'status-blocked': '#C62828',
+        'on-status-blocked': '#FFFFFF',
+        'status-blocked-container': '#FFEBEE',
+        'on-status-blocked-container': '#8E0000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-xl mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../landing/Landing.html" aria-label="Back to landing" class="min-h-touch-target min-w-touch-target rounded bg-surface text-on-surface border border-outline-variant inline-flex items-center justify-center shrink-0 transition-colors duration-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-10 h-10 rounded-md bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+          </div>
+          <span class="font-headline text-title-md text-on-background truncate" data-design-text-token="title-md">Pesticide Manager</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Auth Content (No Bottom Navigation) -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-background" data-design-text-token="display-lg-mobile">
+          Log in
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Access your farm plots, spray plans, and legal records.
+        </p>
+      </section>
+
+      <!-- Login Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+
+          <!-- Email or phone -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-identifier" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              Email or phone
+            </label>
+            <input id="login-identifier" type="text" autocomplete="username" placeholder="+91 98765 43210 or name@farm.in" class="min-h-touch-target w-full px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          </div>
+
+          <!-- Toggle Password / OTP -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Sign-in method</span>
+            <div role="tablist" aria-label="Sign-in method" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-surface-container border border-outline-variant">
+              <button id="tab-password" type="button" role="tab" aria-selected="true" aria-controls="panel-password" class="min-h-touch-target rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-md">Password</span>
+              </button>
+              <button id="tab-otp" type="button" role="tab" aria-selected="false" aria-controls="panel-otp" class="min-h-touch-target rounded bg-surface text-on-surface-variant border border-transparent font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">sms</span>
+                <span data-design-text-token="label-md">OTP</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Password Panel -->
+          <div id="panel-password" role="tabpanel" aria-labelledby="tab-password" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="login-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+                Password
+              </label>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" class="min-h-touch-target w-full pl-gutter-md pr-14 py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-body text-body-lg placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <button id="toggle-password-visibility" type="button" aria-label="Show password" class="absolute right-1 min-h-touch-target min-w-touch-target rounded text-on-surface-variant inline-flex items-center justify-center hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="password-eye-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <div class="flex justify-end">
+              <a href="#forgot-password" class="min-h-touch-target inline-flex items-center px-gutter-xs font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                <span data-design-text-token="label-md">Forgot password?</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- OTP Panel (hidden by default) -->
+          <div id="panel-otp" role="tabpanel" aria-labelledby="tab-otp" class="hidden flex-col gap-gutter-sm">
+            <label for="login-otp" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+              One-time code (OTP)
+            </label>
+            <div class="flex items-center gap-gutter-sm">
+              <input id="login-otp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" class="min-h-touch-target flex-1 px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-mono text-body-lg tabular-nums placeholder:font-body placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <button type="button" class="min-h-touch-target px-gutter-md py-gutter-sm rounded bg-surface text-primary border border-outline-variant font-label text-label-md shrink-0 hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Send OTP</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Log in Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-status-ok focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:opacity-90">
+            <span data-design-text-token="label-lg">Log in</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-md" aria-hidden="true">
+          <div class="flex-1 border-t border-outline-variant"></div>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">or</span>
+          <div class="flex-1 border-t border-outline-variant"></div>
+        </div>
+
+        <!-- Continue with Google -->
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-surface text-on-surface border border-outline-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+      </article>
+
+      <!-- Link to Create Account -->
+      <div class="mt-auto pt-gutter-sm flex items-center justify-center gap-gutter-xs">
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">New to Pesticide Manager?</span>
+        <a href="#create-account" class="min-h-touch-target inline-flex items-center px-gutter-xs font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span data-design-text-token="label-lg">Create account</span>
+        </a>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabPassword = document.getElementById('tab-password');
+      var tabOtp = document.getElementById('tab-otp');
+      var panelPassword = document.getElementById('panel-password');
+      var panelOtp = document.getElementById('panel-otp');
+      var toggleBtn = document.getElementById('toggle-password-visibility');
+      var passwordInput = document.getElementById('login-password');
+      var eyeIcon = document.getElementById('password-eye-icon');
+
+      function setMethod(method) {
+        var isPassword = method === 'password';
+        tabPassword.setAttribute('aria-selected', isPassword ? 'true' : 'false');
+        tabOtp.setAttribute('aria-selected', isPassword ? 'false' : 'true');
+
+        if (isPassword) {
+          tabPassword.className = 'min-h-touch-target rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          tabOtp.className = 'min-h-touch-target rounded bg-surface text-on-surface-variant border border-transparent font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          panelPassword.classList.remove('hidden');
+          panelPassword.classList.add('flex');
+          panelOtp.classList.add('hidden');
+          panelOtp.classList.remove('flex');
+        } else {
+          tabOtp.className = 'min-h-touch-target rounded bg-tint text-on-tint border border-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          tabPassword.className = 'min-h-touch-target rounded bg-surface text-on-surface-variant border border-transparent font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-tint hover:text-on-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          panelOtp.classList.remove('hidden');
+          panelOtp.classList.add('flex');
+          panelPassword.classList.add('hidden');
+          panelPassword.classList.remove('flex');
+        }
+      }
+
+      tabPassword.addEventListener('click', function () { setMethod('password'); });
+      tabOtp.addEventListener('click', function () { setMethod('otp'); });
+
+      toggleBtn.addEventListener('click', function () {
+        var isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        eyeIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+    })();
+  </script>
+
+
+</body></html>

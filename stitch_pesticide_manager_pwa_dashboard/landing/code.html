@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesticide Manager — Spray safely. Stay compliant.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B5E20',
+        'on-primary': '#FFFFFF',
+        'tint': '#E8F5E9',
+        'on-tint': '#1B5E20',
+        'background': '#FAFAF7',
+        'on-background': '#1A1C1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1A',
+        'surface-container': '#EFF2E9',
+        'on-surface-container': '#1A1C1A',
+        'surface-container-high': '#E0E4DB',
+        'on-surface-container-high': '#1A1C1A',
+        'on-surface-variant': '#444841',
+        'outline': '#5B6059',
+        'outline-variant': '#C4C8BF',
+        'status-ok': '#2E7D32',
+        'on-status-ok': '#FFFFFF',
+        'status-ok-container': '#E8F5E9',
+        'on-status-ok-container': '#1B5E20',
+        'status-warning': '#B26A00',
+        'on-status-warning': '#0E100E',
+        'status-warning-container': '#FFF3E0',
+        'on-status-warning-container': '#6E4000',
+        'status-blocked': '#C62828',
+        'on-status-blocked': '#FFFFFF',
+        'status-blocked-container': '#FFEBEE',
+        'on-status-blocked-container': '#8E0000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-xl mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header: Logo & Language Selector -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-touch-target h-touch-target rounded-md bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;">eco</span>
+        </div>
+        <span class="font-headline text-title-md text-on-background truncate" data-design-text-token="title-md">Pesticide Manager</span>
+      </div>
+
+      <div class="relative shrink-0">
+        <label for="language-select" class="sr-only">Select language</label>
+        <select id="language-select" aria-label="Select language" class="min-h-touch-target pl-gutter-md pr-gutter-xl py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant font-label text-label-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+          <option value="en" selected>English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+          <option value="ta">தமிழ்</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Main Content (No Bottom Navigation) -->
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Hero Headline & Farm Illustration -->
+      <section class="flex flex-col gap-gutter-md">
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-on-background text-balance" data-design-text-token="display-lg-mobile">
+          Spray safely. Stay compliant.
+        </h1>
+
+        <figure class="rounded-md overflow-hidden border border-outline-variant bg-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOg82FyN85Rog2UOEksKS5l7TpS25_XoWJklzHV9RtqjNdXG66GSBwYwy4uaahNnwHLEam_j9vkFVex_nCui-zzCPDlXpy4Fxwq8aESopJpAl-Ep06vHsnkeE8klaKipEGUVbI5wH-NpqRad-WL3EOkuQl6HYVPuzhAwANss32mBwHyTU_wMf9BkWUNqTHZy-ZJRc1vahyRZKW4LQh3-EuamiPyVrvhMI4xLyGOobcDR7AOeYgiYAbuR0Szg" alt="Farmer checking spray safety on a tablet beside green crop rows" class="w-full h-48 object-cover block">
+        </figure>
+      </section>
+
+      <!-- Three Core Benefits -->
+      <section aria-label="Key benefits">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface text-on-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-headline-md">calculate</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dose calculator</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Exact mL/ha and tank mix volumes in metric units.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-outline-variant"></div>
+
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-headline-md">schedule</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Waiting periods</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Clear harvest and field re-entry lockouts before you spray.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-outline-variant"></div>
+
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-tint text-on-tint flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-headline-md">fact_check</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Audit reports</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Inspection-ready spray logs and chemical spend in Rs.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Free Safety Note & Auth Actions -->
+      <section class="mt-auto pt-gutter-sm flex flex-col gap-gutter-md">
+        <div class="bg-tint text-on-tint rounded-md px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">verified_user</span>
+          <p class="font-label text-label-md" data-design-text-token="label-md">Safety information is always free</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-status-ok focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:opacity-90">
+            <span data-design-text-token="label-lg">Create account</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-touch-target w-full px-gutter-lg py-gutter-md rounded bg-surface text-primary border border-outline-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Log in</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>
